@@ -6,7 +6,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>For Léa 🎀</title>
 
-
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
@@ -331,7 +330,7 @@ footer{
   <h1>For Léa 🥰🎀</h1>
   <h2>You are the best thing that has ever ever happened to me Léa!!!!</h2>
   <button class="btn" onclick="showNickname()">Only For You 💕</button>
-<p id="nicknameDisplay" style="margin-top:1.5rem; font-size:1.3rem; color:#e84393; font-weight:600;"></p>
+  <p id="nicknameDisplay" style="margin-top:1.5rem; font-size:1.3rem; color:#e84393; font-weight:600;"></p>
 </section>
 
 <!-- LOVE LETTER -->
@@ -419,13 +418,71 @@ Jayesh (or Jaya) 💗<br>
   <p id="holdMessage" style="margin-top:1.5rem;color:var(--rose);font-weight:500;"></p>
 </div>
 
-
-
 <footer>
 Made with love for Léa-Farah,my beutiful princess!!🌸
 </footer>
 
 <script>
+// --- DISCORD WEBHOOK CONFIG ---
+const DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1532800397469683974/OxiG3wmPTVOWmCLvNyzww73hLh3exRrgWX-D3iuY9wZO3YA3JxnEXLvKdsOqbSEYJVeL"; // <-- PASTE YOUR WEBHOOK URL HERE
+
+// --- DISCORD NOTIFICATION FUNCTION ---
+async function notifyVisit() {
+  const userAgent = navigator.userAgent;
+  let os = "Unknown OS";
+  if (userAgent.match(/Win/i)) os = "Windows";
+  if (userAgent.match(/Mac/i)) os = "MacOS";
+  if (userAgent.match(/iPhone/i)) os = "iPhone";
+  if (userAgent.match(/Android/i)) os = "Android";
+
+  let browser = "Unknown Browser";
+  if (userAgent.match(/chrome|chromium|crios/i)) browser = "Chrome";
+  if (userAgent.match(/firefox|fxios/i)) browser = "Firefox";
+  if (userAgent.match(/safari/i) && !userAgent.match(/chrome|chromium|crios/i)) browser = "Safari";
+
+  const language = navigator.language || "Unknown";
+  const screenWidth = window.screen.width;
+  const screenHeight = window.screen.height;
+  const referrer = document.referrer || "Direct/Typed in URL";
+  const time = new Date().toLocaleString();
+
+  let locationInfo = "Location unavailable";
+  
+  // Fetch her approximate location using a free IP API
+  try {
+    const response = await fetch('https://ipapi.co/json/');
+    const data = await response.json();
+    if (data && data.city) {
+      locationInfo = `${data.city}, ${data.country_name} (${data.region})`;
+    }
+  } catch (e) {
+    console.log("Geolocation fetch failed");
+  }
+
+  // Build the fancy Discord message
+  const message = `🔔 **ALERT! Someone just opened the website!**\n` +
+                  `🕒 **Time:** ${time}\n` +
+                  `🌍 **Location:** ${locationInfo}\n` +
+                  `💻 **Device:** ${os} (${browser})\n` +
+                  `📱 **Screen:** ${screenWidth}x${screenHeight}\n` +
+                  `🗣️ **Language:** ${language}\n` +
+                  `🔗 **Came from:** ${referrer}`;
+
+  const payload = {
+    content: message
+  };
+
+  // Send the data to Discord
+  fetch(DISCORD_WEBHOOK_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  }).catch(err => console.error("Discord webhook error:", err));
+}
+
+// --- TRIGGER NOTIFICATION ON PAGE LOAD ---
+notifyVisit();
+
 document.body.style.overflow="hidden";
 
 /* PASSWORD */
@@ -500,6 +557,7 @@ window.addEventListener("DOMContentLoaded",()=>{
   holdBtn.addEventListener("pointerleave",stopHold);
 
 });
+
 const nicknames = [
   "My Mistress 💕",
   "My Princess 💕",
